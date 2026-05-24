@@ -3,11 +3,10 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
-import { cloudflare } from "@cloudflare/vite-plugin";
+import netlify from "@netlify/vite-plugin-tanstack-start";
 
 // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-// @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
-export default defineConfig(({ command }) => {
+export default defineConfig(() => {
   return {
     resolve: {
       alias: {
@@ -40,8 +39,9 @@ export default defineConfig(({ command }) => {
       }),
       viteReact(),
       tailwindcss(),
-      command === "build" ? cloudflare({ viteEnvironment: { name: "ssr" } }) : undefined,
+      netlify(),
     ].filter(Boolean),
   };
 });
+
 
